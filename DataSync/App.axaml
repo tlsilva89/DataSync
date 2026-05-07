@@ -1,0 +1,165 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:DataSync"
+             xmlns:converters="using:DataSync.Converters"
+             x:Class="DataSync.App"
+             RequestedThemeVariant="Dark">
+
+    <Application.Resources>
+        <converters:LogLevelToBrushConverter x:Key="LogLevelToBrushConverter"/>
+
+        <!-- Color palette -->
+        <Color x:Key="ColorBg"         >#0f172a</Color>
+        <Color x:Key="ColorCard">      #1e293b</Color>
+        <Color x:Key="ColorBorder">    #334155</Color>
+        <Color x:Key="ColorAccent">    #10b981</Color>
+        <Color x:Key="ColorAccentHov"> #059669</Color>
+        <Color x:Key="ColorBlue">      #3b82f6</Color>
+        <Color x:Key="ColorTextPri">   #f1f5f9</Color>
+        <Color x:Key="ColorTextSec">   #94a3b8</Color>
+        <Color x:Key="ColorLogBg">     #020617</Color>
+        <Color x:Key="ColorError">     #ef4444</Color>
+        <Color x:Key="ColorSuccess">   #10b981</Color>
+
+        <SolidColorBrush x:Key="BrushBg"      Color="{StaticResource ColorBg}"/>
+        <SolidColorBrush x:Key="BrushCard"    Color="{StaticResource ColorCard}"/>
+        <SolidColorBrush x:Key="BrushBorder"  Color="{StaticResource ColorBorder}"/>
+        <SolidColorBrush x:Key="BrushAccent"  Color="{StaticResource ColorAccent}"/>
+        <SolidColorBrush x:Key="BrushBlue"    Color="{StaticResource ColorBlue}"/>
+        <SolidColorBrush x:Key="BrushTextPri" Color="{StaticResource ColorTextPri}"/>
+        <SolidColorBrush x:Key="BrushTextSec" Color="{StaticResource ColorTextSec}"/>
+        <SolidColorBrush x:Key="BrushLogBg"   Color="{StaticResource ColorLogBg}"/>
+        <SolidColorBrush x:Key="BrushError"   Color="{StaticResource ColorError}"/>
+    </Application.Resources>
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <FluentTheme/>
+
+        <!-- Window -->
+        <Style Selector="Window">
+            <Setter Property="Background" Value="{StaticResource BrushBg}"/>
+            <Setter Property="FontFamily" Value="Inter,Segoe UI,sans-serif"/>
+        </Style>
+
+        <!-- TextBlock defaults -->
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource BrushTextPri}"/>
+        </Style>
+
+        <!-- Card border -->
+        <Style Selector="Border.card">
+            <Setter Property="Background"     Value="{StaticResource BrushCard}"/>
+            <Setter Property="BorderBrush"    Value="{StaticResource BrushBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius"   Value="10"/>
+            <Setter Property="Padding"        Value="24"/>
+        </Style>
+
+        <!-- Primary button -->
+        <Style Selector="Button.primary">
+            <Setter Property="Background"   Value="{StaticResource BrushAccent}"/>
+            <Setter Property="Foreground"   Value="White"/>
+            <Setter Property="FontWeight"   Value="SemiBold"/>
+            <Setter Property="FontSize"     Value="14"/>
+            <Setter Property="Padding"      Value="28,12"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Cursor"       Value="Hand"/>
+        </Style>
+        <Style Selector="Button.primary /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource BrushAccent}"/>
+        </Style>
+        <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#059669"/>
+        </Style>
+        <Style Selector="Button.primary:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="#047857"/>
+        </Style>
+        <Style Selector="Button.primary:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="#374151"/>
+            <Setter Property="Opacity"    Value="0.6"/>
+        </Style>
+
+        <!-- Ghost button -->
+        <Style Selector="Button.ghost">
+            <Setter Property="Background"   Value="Transparent"/>
+            <Setter Property="Foreground"   Value="{StaticResource BrushTextSec}"/>
+            <Setter Property="FontSize"     Value="14"/>
+            <Setter Property="Padding"      Value="20,12"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Cursor"       Value="Hand"/>
+            <Setter Property="BorderBrush"  Value="{StaticResource BrushBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Button.ghost /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="Button.ghost:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#1e293b"/>
+        </Style>
+
+        <!-- TextBox -->
+        <Style Selector="TextBox">
+            <Setter Property="Background"          Value="#0f172a"/>
+            <Setter Property="Foreground"          Value="{StaticResource BrushTextPri}"/>
+            <Setter Property="BorderBrush"         Value="{StaticResource BrushBorder}"/>
+            <Setter Property="BorderThickness"     Value="1"/>
+            <Setter Property="CornerRadius"        Value="6"/>
+            <Setter Property="Padding"             Value="12,10"/>
+            <Setter Property="FontSize"            Value="13"/>
+        </Style>
+        <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+            <Setter Property="BorderBrush" Value="{StaticResource BrushAccent}"/>
+        </Style>
+
+        <!-- ComboBox -->
+        <Style Selector="ComboBox">
+            <Setter Property="Background"      Value="#0f172a"/>
+            <Setter Property="Foreground"      Value="{StaticResource BrushTextPri}"/>
+            <Setter Property="BorderBrush"     Value="{StaticResource BrushBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius"    Value="6"/>
+            <Setter Property="Padding"         Value="12,8"/>
+            <Setter Property="FontSize"        Value="13"/>
+        </Style>
+
+        <!-- ProgressBar gradient -->
+        <Style Selector="ProgressBar.gradient">
+            <Setter Property="Background"   Value="#1e293b"/>
+            <Setter Property="Foreground">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                        <GradientStop Color="#3b82f6" Offset="0"/>
+                        <GradientStop Color="#10b981" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Height"       Value="12"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Minimum"      Value="0"/>
+            <Setter Property="Maximum"      Value="100"/>
+        </Style>
+
+        <!-- Table header row -->
+        <Style Selector="Border.table-header">
+            <Setter Property="Background"  Value="#0f172a"/>
+            <Setter Property="Padding"     Value="0,8"/>
+        </Style>
+
+        <!-- Table row hover -->
+        <Style Selector="Border.table-row">
+            <Setter Property="Padding" Value="0,2"/>
+        </Style>
+        <Style Selector="Border.table-row:pointerover">
+            <Setter Property="Background" Value="#162032"/>
+        </Style>
+
+        <!-- CheckBox -->
+        <Style Selector="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource BrushTextPri}"/>
+        </Style>
+    </Application.Styles>
+</Application>

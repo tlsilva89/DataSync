@@ -1,0 +1,501 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:DataSync.ViewModels"
+        xmlns:models="using:DataSync.Core.Models"
+        xmlns:converters="using:DataSync.Converters"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="DataSync.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="DataSync"
+        Width="1160" Height="740"
+        MinWidth="900" MinHeight="620"
+        Background="#0f172a"
+        Icon="/Assets/avalonia-logo.ico">
+
+    <Window.Resources>
+        <converters:LogLevelToBrushConverter x:Key="LogLevelConverter"/>
+    </Window.Resources>
+
+    <DockPanel>
+
+        <!-- ══════════════════════════════════════════
+             HEADER  —  logo + step indicators
+             ══════════════════════════════════════════ -->
+        <Border DockPanel.Dock="Top"
+                Background="#1e293b"
+                BorderBrush="#334155"
+                BorderThickness="0,0,0,1"
+                Padding="32,0">
+            <Grid ColumnDefinitions="Auto,*,Auto" Height="64">
+
+                <!-- Logo -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Spacing="0">
+                    <TextBlock Text="Data" FontSize="20" FontWeight="Bold" Foreground="#f1f5f9"/>
+                    <TextBlock Text="Sync" FontSize="20" FontWeight="Bold" Foreground="#10b981"/>
+                    <Border Background="#10b981" CornerRadius="4" Padding="6,2" Margin="8,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="PRO" FontSize="10" FontWeight="Bold" Foreground="White"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- Step indicators -->
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="0">
+
+                    <!-- Step 1 -->
+                    <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Border Width="32" Height="32" CornerRadius="16"
+                                Background="{Binding Step1Bg}"
+                                BorderBrush="#334155" BorderThickness="2">
+                            <TextBlock Text="1"
+                                       Foreground="{Binding Step1Fg}"
+                                       FontWeight="Bold" FontSize="13"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Conexão"
+                                   Foreground="{Binding Step1LabelFg}"
+                                   FontSize="13" FontWeight="Medium"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Divider -->
+                    <Rectangle Width="48" Height="2" Fill="#334155" Margin="16,0" VerticalAlignment="Center"/>
+
+                    <!-- Step 2 -->
+                    <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Border Width="32" Height="32" CornerRadius="16"
+                                Background="{Binding Step2Bg}"
+                                BorderBrush="#334155" BorderThickness="2">
+                            <TextBlock Text="2"
+                                       Foreground="{Binding Step2Fg}"
+                                       FontWeight="Bold" FontSize="13"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Tabelas"
+                                   Foreground="{Binding Step2LabelFg}"
+                                   FontSize="13" FontWeight="Medium"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Divider -->
+                    <Rectangle Width="48" Height="2" Fill="#334155" Margin="16,0" VerticalAlignment="Center"/>
+
+                    <!-- Step 3 -->
+                    <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Border Width="32" Height="32" CornerRadius="16"
+                                Background="{Binding Step3Bg}"
+                                BorderBrush="#334155" BorderThickness="2">
+                            <TextBlock Text="3"
+                                       Foreground="{Binding Step3Fg}"
+                                       FontWeight="Bold" FontSize="13"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Migração"
+                                   Foreground="{Binding Step3LabelFg}"
+                                   FontSize="13" FontWeight="Medium"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Version tag -->
+                <TextBlock Grid.Column="2"
+                           Text="v1.0"
+                           Foreground="#475569"
+                           FontSize="12"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- ══════════════════════════════════════════
+             CONTENT AREA
+             ══════════════════════════════════════════ -->
+        <Grid>
+
+            <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+                 STEP 1  —  Configurar Conexões
+                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+            <ScrollViewer IsVisible="{Binding IsStep1}"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          Padding="40,32">
+                <StackPanel Spacing="24" MaxWidth="960">
+
+                    <!-- Title -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Configurar Conexões"
+                                   FontSize="26" FontWeight="Bold"
+                                   Foreground="#f1f5f9"/>
+                        <TextBlock Text="Informe as credenciais de origem e destino. A migração nunca altera os dados originais."
+                                   FontSize="13" Foreground="#64748b"/>
+                    </StackPanel>
+
+                    <!-- Connection panels -->
+                    <Grid ColumnDefinitions="*,20,*">
+
+                        <!-- SOURCE -->
+                        <Border Grid.Column="0" Classes="card">
+                            <StackPanel Spacing="14"
+                                        DataContext="{Binding Source}"
+                                        x:DataType="vm:ConnectionViewModel">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="ORIGEM"
+                                               FontSize="11" FontWeight="Bold"
+                                               Foreground="#10b981"
+                                               LetterSpacing="2"/>
+                                    <TextBlock Text="Banco de dados de onde os dados serão lidos"
+                                               FontSize="12" Foreground="#64748b"/>
+                                </StackPanel>
+
+                                <ComboBox ItemsSource="{x:Static vm:ConnectionViewModel.DbTypeNames}"
+                                          SelectedIndex="{Binding DbTypeIndex}"
+                                          HorizontalAlignment="Stretch"/>
+
+                                <Grid ColumnDefinitions="*,10,100">
+                                    <TextBox Grid.Column="0"
+                                             PlaceholderText="Servidor (host ou IP)"
+                                             Text="{Binding Server}"/>
+                                    <TextBox Grid.Column="2"
+                                             PlaceholderText="Porta"
+                                             Text="{Binding Port}"/>
+                                </Grid>
+
+                                <TextBox PlaceholderText="Nome do banco de dados" Text="{Binding Database}"/>
+                                <TextBox IsVisible="{Binding IsPostgreSQL}"
+                                         PlaceholderText="Schema (padrão: public)"
+                                         Text="{Binding Schema}"/>
+                                <TextBox PlaceholderText="Usuário"               Text="{Binding User}"/>
+                                <TextBox PlaceholderText="Senha"
+                                         PasswordChar="●"
+                                         Text="{Binding Password}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Arrow -->
+                        <Border Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="→" FontSize="22" Foreground="#334155"
+                                       HorizontalAlignment="Center"/>
+                        </Border>
+
+                        <!-- TARGET -->
+                        <Border Grid.Column="2" Classes="card">
+                            <StackPanel Spacing="14"
+                                        DataContext="{Binding Target}"
+                                        x:DataType="vm:ConnectionViewModel">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="DESTINO"
+                                               FontSize="11" FontWeight="Bold"
+                                               Foreground="#3b82f6"
+                                               LetterSpacing="2"/>
+                                    <TextBlock Text="Banco de dados que receberá os dados migrados"
+                                               FontSize="12" Foreground="#64748b"/>
+                                </StackPanel>
+
+                                <ComboBox ItemsSource="{x:Static vm:ConnectionViewModel.DbTypeNames}"
+                                          SelectedIndex="{Binding DbTypeIndex}"
+                                          HorizontalAlignment="Stretch"/>
+
+                                <Grid ColumnDefinitions="*,10,100">
+                                    <TextBox Grid.Column="0"
+                                             PlaceholderText="Servidor (host ou IP)"
+                                             Text="{Binding Server}"/>
+                                    <TextBox Grid.Column="2"
+                                             PlaceholderText="Porta"
+                                             Text="{Binding Port}"/>
+                                </Grid>
+
+                                <TextBox PlaceholderText="Nome do banco de dados (opcional — cria automaticamente)" Text="{Binding Database}"/>
+                                <TextBox IsVisible="{Binding IsPostgreSQL}"
+                                         PlaceholderText="Schema (padrão: public)"
+                                         Text="{Binding Schema}"/>
+                                <TextBox PlaceholderText="Usuário"               Text="{Binding User}"/>
+                                <TextBox PlaceholderText="Senha"
+                                         PasswordChar="●"
+                                         Text="{Binding Password}"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Status message -->
+                    <Border IsVisible="{Binding StatusVisible}"
+                            CornerRadius="8" Padding="16,12"
+                            Background="{Binding StatusBackground}"
+                            BorderBrush="{Binding StatusForeground}"
+                            BorderThickness="1">
+                        <TextBlock Text="{Binding ConnectionStatus}"
+                                   Foreground="{Binding StatusForeground}"
+                                   FontSize="13" TextWrapping="Wrap"/>
+                    </Border>
+
+                    <!-- Action button -->
+                    <Button Classes="primary"
+                            Command="{Binding TestConnectionCommand}"
+                            IsEnabled="{Binding !IsBusy}"
+                            HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock IsVisible="{Binding !IsBusy}"
+                                       Text="Testar Conexão e Analisar →"
+                                       Foreground="White" FontWeight="SemiBold"/>
+                            <TextBlock IsVisible="{Binding IsBusy}"
+                                       Text="Aguarde, testando..."
+                                       Foreground="White" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Button>
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+                 STEP 2  —  Selecionar Tabelas
+                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+            <DockPanel IsVisible="{Binding IsStep2}" Margin="40,32">
+
+                <!-- Top: Title + toolbar -->
+                <StackPanel DockPanel.Dock="Top" Spacing="16" Margin="0,0,0,20">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Selecionar Tabelas"
+                                   FontSize="26" FontWeight="Bold" Foreground="#f1f5f9"/>
+                        <TextBlock Text="{Binding SelectionSummary}"
+                                   FontSize="13" Foreground="#64748b"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button Classes="ghost" Content="Selecionar tudo"  Command="{Binding SelectAllCommand}"/>
+                        <Button Classes="ghost" Content="Desmarcar tudo"   Command="{Binding DeselectAllCommand}"/>
+                    </StackPanel>
+
+                    <!-- Migration options -->
+                    <Border Background="#1e293b"
+                            BorderBrush="#334155"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="16,12">
+                        <StackPanel Orientation="Horizontal" Spacing="24" VerticalAlignment="Center">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="MODO DE ESCRITA"
+                                           FontSize="11" FontWeight="Bold"
+                                           Foreground="#64748b" LetterSpacing="1"/>
+                                <ComboBox ItemsSource="{x:Static vm:MainWindowViewModel.MigrationModeNames}"
+                                          SelectedIndex="{Binding MigrationModeIndex}"
+                                          MinWidth="260"/>
+                            </StackPanel>
+                            <Border Width="1" Background="#334155" VerticalAlignment="Stretch" Margin="0,4"/>
+                            <CheckBox IsChecked="{Binding MigrateIndexes}"
+                                      VerticalAlignment="Center">
+                                <TextBlock Text="Migrar índices, PKs e chaves estrangeiras"
+                                           FontSize="13" Foreground="#cbd5e1"/>
+                            </CheckBox>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Bottom: action buttons -->
+                <StackPanel DockPanel.Dock="Bottom"
+                            Orientation="Horizontal"
+                            Spacing="12"
+                            Margin="0,20,0,0">
+                    <Button Classes="ghost"   Content="← Voltar"          Command="{Binding GoBackCommand}"/>
+                    <Button Classes="primary" Content="Iniciar Migração →"
+                            Command="{Binding StartMigrationCommand}"
+                            IsEnabled="{Binding HasSelectedTables}"/>
+                </StackPanel>
+
+                <!-- Tables list (custom table) -->
+                <Border Classes="card" Padding="0">
+                    <DockPanel>
+                        <!-- Header -->
+                        <Border DockPanel.Dock="Top"
+                                Background="#0f172a"
+                                CornerRadius="8,8,0,0"
+                                Padding="16,10">
+                            <Grid ColumnDefinitions="44,*,160,130">
+                                <TextBlock Grid.Column="0" Text=""       FontSize="11" FontWeight="SemiBold" Foreground="#64748b"/>
+                                <TextBlock Grid.Column="1" Text="TABELA" FontSize="11" FontWeight="SemiBold" Foreground="#64748b" LetterSpacing="1"/>
+                                <TextBlock Grid.Column="2" Text="LINHAS" FontSize="11" FontWeight="SemiBold" Foreground="#64748b" LetterSpacing="1"/>
+                                <TextBlock Grid.Column="3" Text="TAMANHO" FontSize="11" FontWeight="SemiBold" Foreground="#64748b" LetterSpacing="1"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Rows -->
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding Tables}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="models:TableInfo">
+                                        <Border Classes="table-row"
+                                                BorderBrush="#1e293b"
+                                                BorderThickness="0,0,0,1"
+                                                Padding="16,2">
+                                            <Grid ColumnDefinitions="44,*,160,130">
+                                                <CheckBox Grid.Column="0"
+                                                          IsChecked="{Binding IsSelected}"
+                                                          VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="1"
+                                                           Text="{Binding TableName}"
+                                                           FontSize="13"
+                                                           Foreground="#f1f5f9"
+                                                           VerticalAlignment="Center"
+                                                           Padding="0,10"/>
+                                                <TextBlock Grid.Column="2"
+                                                           Text="{Binding RowCount, StringFormat={}{0:N0}}"
+                                                           FontSize="13"
+                                                           Foreground="#94a3b8"
+                                                           VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="3"
+                                                           Text="{Binding EstimatedSize}"
+                                                           FontSize="13"
+                                                           Foreground="#94a3b8"
+                                                           VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+            </DockPanel>
+
+            <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+                 STEP 3  —  Execução e Monitoramento
+                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+            <DockPanel IsVisible="{Binding IsStep3}" Margin="40,32">
+
+                <!-- Top section -->
+                <StackPanel DockPanel.Dock="Top" Spacing="20" Margin="0,0,0,20">
+
+                    <!-- Title + cancel button -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Grid.Column="0" Spacing="6">
+                            <TextBlock Text="Migrando Dados"
+                                       FontSize="26" FontWeight="Bold" Foreground="#f1f5f9"/>
+                            <TextBlock Text="{Binding ProgressStats}"
+                                       FontSize="13" Foreground="#64748b"/>
+                        </StackPanel>
+                        <Button Grid.Column="1"
+                                Classes="ghost"
+                                Command="{Binding CancelMigrationCommand}"
+                                IsVisible="{Binding IsMigrating}"
+                                VerticalAlignment="Center"
+                                Padding="14,8"
+                                BorderBrush="#ef4444"
+                                BorderThickness="1">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="⏹" FontSize="14" Foreground="#ef4444" VerticalAlignment="Center"/>
+                                <TextBlock Text="Cancelar" FontSize="13" Foreground="#ef4444" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <!-- Progress card -->
+                    <Border Classes="card" Padding="24,20">
+                        <StackPanel Spacing="16">
+
+                            <!-- Current table + percentage -->
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel Grid.Column="0" Spacing="4">
+                                    <TextBlock Text="Tabela atual"
+                                               FontSize="11" Foreground="#64748b"
+                                               FontWeight="SemiBold" LetterSpacing="1"/>
+                                    <TextBlock Text="{Binding CurrentTableName}"
+                                               FontSize="16" FontWeight="Medium"
+                                               Foreground="#f1f5f9"/>
+                                </StackPanel>
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding TableProgress, StringFormat={}{0:F0}%}"
+                                           FontSize="28" FontWeight="Bold"
+                                           Foreground="#10b981"
+                                           VerticalAlignment="Center"/>
+                            </Grid>
+
+                            <!-- Per-table progress bar -->
+                            <ProgressBar Classes="gradient"
+                                         Value="{Binding TableProgress}"/>
+
+                            <!-- Overall progress -->
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                <TextBlock Grid.Column="0"
+                                           Text="Progresso total"
+                                           FontSize="12" Foreground="#64748b"
+                                           VerticalAlignment="Center"/>
+                                <ProgressBar Grid.Column="1"
+                                             Classes="gradient"
+                                             Value="{Binding TotalProgress}"
+                                             Height="6" Margin="12,0"
+                                             CornerRadius="3"/>
+                                <TextBlock Grid.Column="2"
+                                           Text="{Binding TotalProgress, StringFormat={}{0:F0}%}"
+                                           FontSize="12" Foreground="#64748b"
+                                           VerticalAlignment="Center"/>
+                            </Grid>
+
+                            <!-- Completed badge -->
+                            <Border IsVisible="{Binding MigrationDone}"
+                                    Background="#064e3b"
+                                    BorderBrush="#10b981"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Padding="14,10">
+                                <TextBlock Text="✓  Migração concluída com sucesso!"
+                                           Foreground="#10b981"
+                                           FontWeight="SemiBold"
+                                           FontSize="14"
+                                           HorizontalAlignment="Center"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Log header + copy button -->
+                <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+                    <TextBlock Grid.Column="0"
+                               Text="LOG DE EXECUÇÃO"
+                               FontSize="11" FontWeight="Bold"
+                               Foreground="#64748b" LetterSpacing="2"
+                               VerticalAlignment="Center"/>
+                    <Button Grid.Column="1"
+                            x:Name="CopyLogButton"
+                            Click="CopyLog_Click"
+                            Classes="ghost"
+                            Padding="12,6"
+                            FontSize="12"
+                            ToolTip.Tip="Copiar todo o log para a área de transferência">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="⧉" FontSize="13" VerticalAlignment="Center"/>
+                            <TextBlock Text="Copiar Log" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+
+                <Border Background="#020617"
+                        BorderBrush="#1e293b"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="16">
+                    <ScrollViewer x:Name="LogScrollViewer"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding Logs}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="models:LogEntry">
+                                    <TextBlock Text="{Binding FormattedMessage}"
+                                               FontFamily="JetBrains Mono,Consolas,Courier New,monospace"
+                                               FontSize="12"
+                                               TextWrapping="Wrap"
+                                               Foreground="{Binding Level, Converter={StaticResource LogLevelConverter}}"
+                                               Margin="0,1"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Border>
+            </DockPanel>
+
+        </Grid>
+    </DockPanel>
+</Window>
